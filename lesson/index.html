@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Разметка взята из yg-core/boot и base-phaser4: каждая строка стоит по граблям
+     прошлых игр (dvh, viewport-fit, жесты браузера). SDK площадки не подключён. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Казахский с Ботаканом</title>
+  <link rel="icon" href="./assets/favicon.png">
+  <style>
+    /* Шрифт свой, а не системный: в нём есть все казахские буквы (ә ғ қ ң ө ұ ү һ і),
+       и он одинаков на любом устройстве. Грузится до старта движка — см. main.ts. */
+    @font-face { font-family: 'Nunito'; font-weight: 200 1000; font-display: block;
+      src: url('./assets/nunito-cyr-ext.woff2') format('woff2');
+      unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: 'Nunito'; font-weight: 200 1000; font-display: block;
+      src: url('./assets/nunito-cyr.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Nunito'; font-weight: 200 1000; font-display: block;
+      src: url('./assets/nunito-lat.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+
+    html, body {
+      margin: 0; padding: 0;
+      /* fixed + dvh: у 100% высота считается без адресной строки, и низ интерфейса
+         уезжал под неё на телефоне. */
+      position: fixed; width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+      background: #CFEFF8;
+      overscroll-behavior: none; touch-action: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+    }
+    #game { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    #game canvas { display: block; position: absolute; top: 0; left: 0; touch-action: none; }
+
+    /* Поле имени — единственный элемент разметки поверх холста: набирать текст
+       в холсте на телефоне нельзя (не появится клавиатура). Положение и размер
+       ставит ProfileScene по своей раскладке. 16px минимум, иначе iOS зумит. */
+    #name-input {
+      position: absolute; display: none; box-sizing: border-box; z-index: 5;
+      border: 3px solid #007C96; border-radius: 18px; background: #fff; color: #12343B;
+      font-family: 'Nunito', sans-serif; font-weight: 800; text-align: center;
+      outline: none; padding: 0 12px; -webkit-user-select: text; user-select: text; touch-action: auto;
+    }
+
+    #splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 5vmin; background: #CFEFF8; z-index: 10; transition: opacity .32s ease; }
+    #splash.done { opacity: 0; pointer-events: none; }
+    #splash-mark { width: 22vmin; height: 22vmin; max-width: 140px; max-height: 140px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #FFE08A, #FFC531 62%, #E0A800);
+      box-shadow: 0 .8vmin 0 rgba(0, 90, 109, .18); animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.08) rotate(3deg); } }
+    @media (prefers-reduced-motion: reduce) { #splash-mark { animation: none; } }
+    #splash-bar { width: 56vmin; max-width: 360px; height: 2.6vmin; min-height: 12px; max-height: 18px;
+      border-radius: 999px; background: rgba(0, 90, 109, .16); overflow: hidden; }
+    #splash-fill { width: 0; height: 100%; border-radius: 999px; background: #007C96; transition: width .2s ease; }
+    #splash-text { font: 700 clamp(14px, 3.2vmin, 22px)/1.2 system-ui, sans-serif; color: #12343B; min-height: 1.2em; }
+  </style>
+  <script type="module" crossorigin src="./assets/index.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <input id="name-input" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+  <div id="splash">
+    <div id="splash-mark"></div>
+    <div id="splash-bar"><div id="splash-fill"></div></div>
+    <div id="splash-text">Загрузка…</div>
+  </div>
+  <script>
+    // Жесты браузера гасятся до движка: долгое нажатие и протяжка на холсте выглядят как сбой.
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('selectstart', (e) => { if (e.target.id !== 'name-input') e.preventDefault(); });
+    document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  </script>
+</body>
+</html>

@@ -40,23 +40,23 @@
        ставит ProfileScene по своей раскладке. 16px минимум, иначе iOS зумит. */
     #name-input {
       position: absolute; display: none; box-sizing: border-box; z-index: 5;
-      border: 3px solid #007C96; border-radius: 18px; background: #fff; color: #12343B;
+      border: 0; background: transparent; color: #2D2328; /* плашка из фетра нарисована на холсте под полем */
       font-family: 'Nunito', sans-serif; font-weight: 800; text-align: center;
       outline: none; padding: 0 12px; -webkit-user-select: text; user-select: text; touch-action: auto;
     }
+    #name-input::placeholder { color: #A39A92; }
 
     #splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
       justify-content: center; gap: 5vmin; background: #CFEFF8; z-index: 10; transition: opacity .32s ease; }
     #splash.done { opacity: 0; pointer-events: none; }
-    #splash-mark { width: 22vmin; height: 22vmin; max-width: 140px; max-height: 140px; border-radius: 50%;
-      background: radial-gradient(circle at 34% 30%, #FFE08A, #FFC531 62%, #E0A800);
-      box-shadow: 0 .8vmin 0 rgba(0, 90, 109, .18); animation: pulse 1.5s ease-in-out infinite; }
+    #splash-mark { width: 22vmin; height: 22vmin; max-width: 140px; max-height: 140px;
+      background: url('./assets/st_botakan.webp') center / contain no-repeat; animation: pulse 1.5s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.08) rotate(3deg); } }
     @media (prefers-reduced-motion: reduce) { #splash-mark { animation: none; } }
     #splash-bar { width: 56vmin; max-width: 360px; height: 2.6vmin; min-height: 12px; max-height: 18px;
-      border-radius: 999px; background: rgba(0, 90, 109, .16); overflow: hidden; }
-    #splash-fill { width: 0; height: 100%; border-radius: 999px; background: #007C96; transition: width .2s ease; }
-    #splash-text { font: 700 clamp(14px, 3.2vmin, 22px)/1.2 system-ui, sans-serif; color: #12343B; min-height: 1.2em; }
+      border-radius: 999px; overflow: hidden; background: repeating-linear-gradient(115deg, #EADFC6 0 7px, #D3C3A0 7px 12px); }
+    #splash-fill { width: 0; height: 100%; border-radius: 999px; background: repeating-linear-gradient(115deg, #58B9B1 0 7px, #12908A 7px 12px); transition: width .2s ease; }
+    #splash-text { font: 700 clamp(14px, 3.2vmin, 22px)/1.2 system-ui, sans-serif; color: #51474C; min-height: 1.2em; }
   </style>
   <script type="module" crossorigin src="./assets/index.js"></script>
 </head>
